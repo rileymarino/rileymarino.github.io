@@ -183,7 +183,18 @@ main section::after {bottom:0}
 .interest-groups {display:grid;gap:24px}
 .interest-groups ul {margin-top:8px}
 
-@media (prefers-reduced-motion: no-preference) {
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  main > :first-child {
+    animation: intro-in 460ms cubic-bezier(.22, .8, .32, 1);
+  }
+
   html.work-index {scroll-behavior:smooth}
 }
 
